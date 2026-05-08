@@ -1,0 +1,169 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design Tokens ─── */
+:root {
+  --accent-teal:   #0AFFD2;
+  --accent-violet: #7B6CF8;
+  --accent-amber:  #FF8C42;
+
+  /* Glow helpers */
+  --glow-teal:   0 0 40px rgba(10, 255, 210, 0.18);
+  --glow-violet: 0 0 40px rgba(123, 108, 248, 0.18);
+  --glow-amber:  0 0 40px rgba(255, 140, 66, 0.18);
+
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+html.dark {
+  color-scheme: dark;
+  background-color: #07111E;
+}
+
+/* ─── Base ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  background-color: #07111E;
+  color: #D8E8FF;
+}
+
+/* ─── Dark / Light Surface Colors ─── */
+html.dark body { background-color: #07111E; color: #D8E8FF; }
+
+#root {
+  min-height: 100vh;
+  background: inherit;
+  color: inherit;
+}
+
+/* ─── Typography ─── */
+h1, h2, h3, h4, h5 { font-family: 'Syne', sans-serif; }
+code, pre, .font-mono { font-family: 'JetBrains Mono', monospace; }
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #07111E; }
+::-webkit-scrollbar-thumb { background: rgba(10, 255, 210, 0.25); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(10, 255, 210, 0.5); }
+
+/* ─── Selection ─── */
+::selection { background: rgba(10, 255, 210, 0.2); color: #0AFFD2; }
+
+/* ─── Utility: Gradient Text ─── */
+.text-gradient-teal {
+  background: linear-gradient(135deg, #0AFFD2 0%, #7B6CF8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-amber {
+  background: linear-gradient(135deg, #FF8C42 0%, #FFCE42 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Card hover glow ─── */
+.card-glow {
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+.card-glow:hover {
+  box-shadow: 0 0 30px rgba(10, 255, 210, 0.12), 0 8px 32px rgba(0,0,0,0.3);
+  transform: translateY(-4px);
+}
+
+/* ─── Accent border left ─── */
+.border-accent-teal   { border-left: 3px solid var(--accent-teal);   }
+.border-accent-violet { border-left: 3px solid var(--accent-violet); }
+.border-accent-amber  { border-left: 3px solid var(--accent-amber);  }
+
+/* ─── Animated dot / pulse ─── */
+.dot-pulse {
+  animation: dotPulse 2s ease-in-out infinite;
+}
+@keyframes dotPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.85); }
+}
+
+/* ─── Skill bar fill ─── */
+.skill-bar-fill {
+  transition: width 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Section fade-in on scroll ─── */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.section-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── Nav link underline animation ─── */
+.nav-link {
+  position: relative;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 1.5px;
+  background: var(--accent-teal);
+  transition: width 0.25s ease;
+}
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+/* ─── Cursor blink ─── */
+.cursor-blink {
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ─── Mobile menu slide ─── */
+.mobile-menu-enter {
+  animation: slideDown 0.25s ease forwards;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Grid background ─── */
+.bg-grid {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M 60 0 L 0 0 0 60' fill='none' stroke='rgba(10,255,210,0.04)' stroke-width='1'/%3E%3C/svg%3E");
+}
+
+/* ─── Tag pill ─── */
+.tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  padding: 3px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(10, 255, 210, 0.25);
+  color: var(--accent-teal);
+  background: rgba(10, 255, 210, 0.07);
+  white-space: nowrap;
+}
